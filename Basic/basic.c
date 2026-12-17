@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,12 +26,12 @@ void clearScreen(int waitTimeMs)
     fflush(stdout);
 }
 
-/* Dog structure */
+/* Cat structure */
 typedef struct
 {
     int startPos;
     int endPos;
-} Dog;
+} Cat;
 
 /* Calculate next position */
 int findPoseNext(int currPos, int stride)
@@ -53,16 +54,18 @@ void placement(int pos, const char *look[])
     printf("\n");
 }
 
-/* Running pose 1 */
+/* Playing pose 1 */
 int run1(int pos)
 {
     const char *look[] =
     {
-        "   __",
-        "o-''|\\____/)=",
-        " \\_/|_)     )",
-        "    \\   __  \\",
-        "    (_\\    (_\\",
+        " /\\_/\\\\",
+        "( o.o )",
+        " > ^ <",
+        "  /|\\",
+        " / | \\     .--.",
+        "   |      (    )",
+        "          (____)",
         NULL
     };
 
@@ -71,16 +74,18 @@ int run1(int pos)
     return findPoseNext(pos, STRIDE);
 }
 
-/* Running pose 2 */
+/* Playing pose 2 */
 int run2(int pos)
 {
     const char *look[] =
     {
-        "   __",
-        "o-''|\\_____/)=",
-        " \\_/|_)     )",
-        "   |   __  |",
-        "   (_|   (_|",
+        " /\\_/\\\\",
+        "( o.o )",
+        " > ^ <",
+        "  /|\\",
+        " / | \\       .--.",
+        "   |        (    )",
+        "           (____)",
         NULL
     };
 
@@ -89,16 +94,18 @@ int run2(int pos)
     return findPoseNext(pos, STRIDE);
 }
 
-/* Running pose 3 */
+/* Playing pose 3 */
 int run3(int pos)
 {
     const char *look[] =
     {
-        "   __",
-        "o-''|\\_____/)=",
-        " \\_/|_)     )",
-        "   /   __  /",
-        "  (_/   (_/",
+        " /\\_/\\\\",
+        "( o.o )",
+        " > ^ <",
+        "  /|\\",
+        " / | \\          .--.",
+        "   |           (    )",
+        "              (____)",
         NULL
     };
 
@@ -107,14 +114,14 @@ int run3(int pos)
     return findPoseNext(pos, STRIDE);
 }
 
-/* Check whether dog is dead */
-int isDead(Dog *dog)
+/* Check whether cat is dead */
+int isDead(Cat *cat)
 {
     return 0;
 }
 
-/* Dog running animation */
-void running(Dog *dog, int startPos, int till)
+/* Cat animation */
+void running(Cat *cat, int startPos, int till)
 {
     int nextPos = startPos;
     int i;
@@ -137,11 +144,11 @@ void running(Dog *dog, int startPos, int till)
 /* Main function */
 int main(void)
 {
-    Dog woof;
+    Cat kitty;
 
     clearScreen(0);
 
-    running(&woof, 100, 100);
+    running(&kitty, 100, 100);
 
     return 0;
 }
